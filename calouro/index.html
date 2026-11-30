@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1A2540">
+<meta property="og:title" content="CalouroHUB · IERGS Uniasselvi">
+<meta property="og:description" content="O app do calouro: monte seu card, primeiros passos, dicas, benefícios e vagas.">
+<title>CalouroHUB · IERGS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Carlito:wght@400;700&family=Archivo:wght@500;700;800;900&family=Caveat:wght@700&display=swap">
+<style>
+/* VOICE: o mesmo do BridgeHUB, agora para o calouro: acolhedor, direto, prático
+   IDEA: o "app da facul" no bolso — barra fixa, abas em pílula, um toque para cada coisa
+   PICTURE: o card polaroid do aluno, ao vivo, que ele monta e baixa em JPEG
+   COLOUR and TYPE: azul-marinho IERGS + amarelo IERGS + papel; Georgia/Lora nos títulos, Carlito no texto
+   LAYOUT: igual ao BridgeHUB — barra + abas, saudação com a data, botões grandes, seções por hash */
+:root{--navy:#1A2540;--gold:#F5C800;--gold-d:#7A6400;--paper:#F7F5F0;--ink:#1A2540;--muted:#4a5670;--card:#fff;--line:#eee7d8;--soft:#FFF8D6;color-scheme:light;
+--display:Georgia,Lora,serif;--body:Carlito,Calibri,"Liberation Sans",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar{position:sticky;top:0;padding-top:max(12px,env(safe-area-inset-top));z-index:5;background:var(--navy);color:#fff;padding-inline:16px;padding-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.3px;text-decoration:none;color:#fff}
+.brand b{color:var(--gold)}
+.tabs{display:flex;gap:4px;overflow-x:auto;max-width:100%;scrollbar-width:none}
+.tabs a{white-space:nowrap;color:#cfd5e0;text-decoration:none;font-weight:700;font-size:14px;padding:8px 12px;border-radius:20px}
+.tabs a[aria-current="page"]{background:var(--gold);color:var(--navy)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,.seg label:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+section{padding:20px 16px 40px}
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.hello{background:var(--navy);color:#fff;border-radius:16px;padding:26px 22px;position:relative;overflow:hidden}
+.hello::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(245,200,0,.35),transparent 65%);top:-120px;right:-110px}
+.lbl{color:var(--gold);font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.hello h1{font-family:var(--display);font-size:clamp(26px,6vw,38px);line-height:1.08;margin:8px 0;text-wrap:balance;position:relative}
+.hello p{color:#cfd5e0;margin:0;max-width:60ch;position:relative}
+.today{display:flex;align-items:center;gap:10px;margin-bottom:14px;position:relative}
+.today .dd{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.today .dw{color:#cfd5e0;font-size:14px;line-height:1.2;border-left:2px solid var(--gold);padding-left:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.big{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:18px;text-decoration:none;color:var(--ink);box-shadow:0 3px 14px rgba(26,37,64,.10);border:2px solid transparent;transition:border-color .15s,transform .15s}
+.big:hover{border-color:var(--gold);transform:translateY(-2px)}
+.big .ic{font-family:"Noto Color Emoji",sans-serif;font-size:32px;width:56px;height:56px;border-radius:14px;background:var(--soft);display:grid;place-items:center;flex:none}
+.big h2{font-family:var(--display);margin:0 0 3px;font-size:20px}
+.big p{margin:0;color:var(--muted);font-size:14px}
+.big .go{margin-left:auto;color:var(--gold-d);font-size:22px;font-weight:700}
+.big.hot{background:var(--gold)}.big.hot .ic{background:#fff}.big.hot p{color:var(--navy)}.big.hot .go{color:var(--navy)}
+.note{text-align:center;color:var(--muted);font-size:13px;margin:6px 0 0}
+.head h1{font-family:var(--display);font-size:clamp(24px,5vw,32px);line-height:1.1;margin:4px 0 4px;text-wrap:balance}
+.head p{margin:0;color:var(--muted)}
+.head .lbl{color:var(--gold-d)}
+.box{background:var(--card);border-radius:16px;padding:18px;box-shadow:0 3px 14px rgba(26,37,64,.08)}
+.box h2{font-family:var(--display);font-size:19px;margin:0 0 6px}
+.box p{margin:0;color:var(--muted)}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.stage{position:sticky;top:120px;display:grid;justify-items:center;gap:8px}
+#cv{width:100%;max-width:380px;height:auto;border-radius:14px;box-shadow:0 14px 34px rgba(26,37,64,.25);touch-action:none;cursor:grab;background:var(--navy)}
+#cv.story{max-width:300px}
+.hint{font-size:13.5px;color:var(--muted);text-align:center;margin:0}
+form{display:grid;gap:18px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+legend,label.l{font-weight:700;font-size:16px;padding:0;margin-bottom:4px}
+.n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--navy);font-size:13px;margin-right:8px}
+input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative;flex:1 1 auto;text-align:center;min-height:44px;display:grid;place-items:center;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;font-weight:700;cursor:pointer;font-size:15px}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.seg label:has(input:checked){border-color:var(--navy);background:var(--navy);color:#fff}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:2px solid #fff;box-shadow:0 0 0 1px #ccc}
+.btn{font:inherit;font-weight:700;font-size:16px;min-height:48px;padding:12px 18px;border-radius:12px;border:0;cursor:pointer;background:var(--navy);color:#fff;text-align:center;text-decoration:none;display:inline-grid;place-items:center}
+.btn.y{background:var(--gold);color:var(--navy)}
+.btn.g{background:#fff;color:var(--ink);border:2px solid var(--line)}
+#file{position:absolute;width:1px;height:1px;opacity:0}
+.small{font-size:13.5px;color:var(--muted);margin:0}
+input[type=range]{width:100%;accent-color:var(--navy);height:40px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:13.5px;font-weight:700;min-height:38px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.cnt{float:right;font-weight:400;font-size:13px;color:var(--muted)}
+.go-box{display:grid;gap:10px;padding:16px;border-radius:16px;background:var(--card);box-shadow:0 3px 14px rgba(26,37,64,.08)}
+#out{display:none;gap:12px}#out.on{display:grid}
+#out img{width:100%;max-width:300px;border-radius:12px;justify-self:center;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row .btn{flex:1 1 150px}
+ol{margin:0;padding-left:20px}
+.prog{height:12px;border-radius:8px;background:#e9e3d4;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.checks label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(26,37,64,.07);cursor:pointer;border:2px solid transparent}
+.checks input{width:24px;height:24px;accent-color:var(--navy);flex:none;margin-top:1px}
+.checks b{display:block}.checks span{color:var(--muted);font-size:14px}
+.checks label:has(input:checked){border-color:var(--gold)}
+.checks label:has(input:checked) b{text-decoration:line-through;text-decoration-color:var(--gold-d)}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.tip{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 3px 14px rgba(26,37,64,.08);border-top:5px solid var(--gold)}
+.tip .e{font-family:"Noto Color Emoji",sans-serif;font-size:26px}
+.tip h3{font-family:var(--display);font-size:18px;margin:6px 0 4px}
+.tip p{margin:0;color:var(--muted);font-size:14.5px}
+.join{background:var(--navy);color:#fff;border-radius:16px;padding:20px;display:grid;gap:10px}
+.join h2{font-family:var(--display);color:var(--gold);margin:0;font-size:22px}
+.join p{margin:0;color:#dfe3ea}
+.soon{justify-self:start;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--navy);background:var(--gold);padding:3px 9px;border-radius:20px}
+details{background:var(--card);border-radius:14px;box-shadow:0 2px 10px rgba(26,37,64,.07)}
+summary{cursor:pointer;font-weight:700;padding:14px 16px;min-height:48px}
+details p{margin:0;padding:0 16px 16px;color:var(--muted)}
+footer{background:var(--navy);color:#cfd5e0;text-align:center;padding:20px 16px;font-size:13.5px}
+footer b{color:var(--gold)}
+@media (max-width:640px){.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;overflow:visible}.tabs a{padding:6px 2px;font-size:12.5px;text-align:center}html{scroll-padding-top:150px}}
+@media (max-width:760px){.studio{grid-template-columns:minmax(0,1fr)}.stage{position:static}#cv{max-width:320px}#cv.story{max-width:250px}}
+@media (prefers-reduced-motion:no-preference){#out.on{animation:pop .35s ease-out}@keyframes pop{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="#inicio">Calouro<b>HUB</b></a>
+  <nav class="tabs" aria-label="Seções">
+    <a href="#inicio">Início</a><a href="#card">📸 Meu card</a><a href="#passos">✅ Passos</a><a href="#dicas">📚 Dicas</a><a href="#beneficios">🎁 Benefícios</a><a href="#vagas">💼 Vagas</a><a href="#duvidas">❓ Dúvidas</a>
+  </nav>
+</header>
+
+<section id="inicio">
+<div class="wrap">
+  <div class="hello">
+    <div class="today"><span class="dd" id="dd">--/--</span><span class="dw" id="dw"></span></div>
+    <div class="lbl">Bem-vindo à facul</div>
+    <h1>Agora é oficial: tudo o que o calouro precisa, em um toque</h1>
+    <p>O app do calouro IERGS Uniasselvi. Apaixonados pela educação 💛</p>
+  </div>
+  <div class="grid">
+    <a class="big hot" href="#card"><div class="ic">📸</div><div><h2>Monte seu card</h2><p>Sua foto da matrícula pronta pro Instagram</p></div><div class="go">›</div></a>
+    <a class="big" href="#passos"><div class="ic">✅</div><div><h2>Primeiros passos</h2><p>O checklist do calouro, do AVA à sua unidade</p></div><div class="go">›</div></a>
+    <a class="big" href="#dicas"><div class="ic">📚</div><div><h2>Dicas de estudo</h2><p>Rotina, foco e organização pra mandar bem</p></div><div class="go">›</div></a>
+    <a class="big" href="#beneficios"><div class="ic">🎁</div><div><h2>Benefícios</h2><p>Clube de Benefícios IERGS+ com parceiros</p></div><div class="go">›</div></a>
+    <a class="big" href="#vagas"><div class="ic">💼</div><div><h2>Vagas</h2><p>Vagas e conteúdos todos os dias, de graça</p></div><div class="go">›</div></a>
+    <a class="big" href="#duvidas"><div class="ic">❓</div><div><h2>Dúvidas</h2><p>As perguntas mais comuns de quem está chegando</p></div><div class="go">›</div></a>
+  </div>
+  <p class="note">IERGS · Uniasselvi · #BoraPraFacul</p>
+</div>
+</section>
+
+<section id="card" hidden>
+<div class="wrap">
+  <div class="head"><div class="lbl">Meu card</div><h1>Matrícula feita? Mostra pra geral!</h1><p>Monte em 1 minuto, baixe em JPEG e poste marcando <b>@iergs</b>.</p></div>
+  <div class="studio">
+    <div class="stage">
+      <canvas id="cv" width="1080" height="1350" aria-label="Prévia do seu card"></canvas>
+      <p class="hint" id="hint">Envie sua foto. Depois, arraste a foto no card para ajustar.</p>
+    </div>
+    <form id="f" autocomplete="off">
+      <fieldset><legend><span class="n">1</span>Qual é o seu momento?</legend>
+        <div class="seg">
+          <label><input type="radio" name="tipo" value="calouro" checked>Sou calouro</label>
+          <label><input type="radio" name="tipo" value="caloura">Sou caloura</label>
+          <label><input type="radio" name="tipo" value="rema">Rematrícula</label>
+        </div></fieldset>
+      <fieldset><legend><span class="n">2</span>Sua foto</legend>
+        <div class="row" style="align-items:center"><label class="btn y" for="file" style="flex:0 0 auto">Escolher foto</label><input type="file" id="file" accept="image/*"><span class="small" id="fname">Rosto bem visível, de preferência de frente.</span></div>
+        <label class="small" for="zoom">Zoom da foto</label>
+        <input type="range" id="zoom" min="1" max="3" step="0.01" value="1" disabled></fieldset>
+      <fieldset><label class="l" for="nome"><span class="n">3</span>Como você quer aparecer <span class="cnt" id="cNome">0/22</span></label>
+        <input type="text" id="nome" maxlength="22" placeholder="Ex.: Ana Paula"></fieldset>
+      <fieldset><label class="l" for="curso"><span class="n">4</span>Seu curso</label>
+        <input type="text" id="curso" maxlength="40" list="cursos" placeholder="Ex.: Enfermagem"><datalist id="cursos"></datalist></fieldset>
+      <fieldset><label class="l" for="unid"><span class="n">5</span>Sua unidade</label>
+        <input type="text" id="unid" maxlength="34" list="unids" placeholder="Ex.: Canoas"><datalist id="unids"></datalist></fieldset>
+      <fieldset><label class="l" for="frase"><span class="n">6</span>Frase do card <span class="cnt" id="cFrase">0/60</span></label>
+        <input type="text" id="frase" maxlength="60"><div class="chips" id="chips"></div></fieldset>
+      <fieldset><legend><span class="n">7</span>Estilo e formato</legend>
+        <div class="seg">
+          <label><input type="radio" name="tema" value="azul" checked><span class="sw" style="background:#1A2540"></span>Azul</label>
+          <label><input type="radio" name="tema" value="amarelo"><span class="sw" style="background:#F5C800"></span>Amarelo</label>
+          <label><input type="radio" name="tema" value="branco"><span class="sw" style="background:#fff"></span>Branco</label>
+        </div>
+        <div class="seg">
+          <label><input type="radio" name="fmt" value="feed" checked>Post do Instagram (4:5)</label>
+          <label><input type="radio" name="fmt" value="story">Stories (9:16)</label>
+        </div></fieldset>
+      <div class="go-box">
+        <button type="submit" class="btn y">Gerar meu card (JPEG)</button>
+        <p class="small">Sua foto não sai do seu celular: o card é montado aqui mesmo, sem enviar nada.</p>
+        <div id="out" aria-live="polite">
+          <img id="res" alt="Seu card pronto">
+          <p class="small" style="text-align:center">Se o botão não baixar, segure o dedo na imagem e toque em “Salvar imagem”.</p>
+          <div class="row"><button type="button" class="btn" id="baixar">Baixar JPEG</button><button type="button" class="btn g" id="share" hidden>Compartilhar</button></div>
+          <ol><li>Poste no feed ou nos Stories.</li><li>Marque <b>@iergs</b> e use <b>#BoraPraFacul</b>.</li><li>A gente reposta os cards da galera! 💛</li></ol>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+</section>
+
+<section id="passos" hidden>
+<div class="wrap">
+  <div class="head"><div class="lbl">Primeiros passos</div><h1>O checklist do calouro</h1><p>Marque o que já fez. Fica salvo neste celular.</p></div>
+  <div class="box"><p id="progTxt" style="margin-bottom:8px;font-weight:700;color:var(--ink)">0 de 8 feitos</p><div class="prog"><i id="progBar"></i></div></div>
+  <ul class="checks" id="checks"></ul>
+</div>
+</section>
+
+<section id="dicas" hidden>
+<div class="wrap">
+  <div class="head"><div class="lbl">Dicas de estudo</div><h1>Pequenos hábitos que fazem o semestre render</h1><p>Seis dicas simples pra quem está começando agora.</p></div>
+  <div class="tips" id="tips"></div>
+</div>
+</section>
+
+<section id="beneficios" hidden>
+<div class="wrap">
+  <div class="head"><div class="lbl">Benefícios</div><h1>Ser aluno IERGS tem vantagens</h1><p>Descontos em empresas parceiras perto da sua unidade.</p></div>
+  <div class="join"><span class="soon">Em breve</span><h2>Clube de Benefícios IERGS+</h2><p>Estamos fechando parcerias com empresas da região de cada unidade. Os descontos vão aparecer aqui, com o cupom e o jeito de usar.</p></div>
+  <div class="box"><h2>Tem uma empresa pra indicar?</h2><p>Conhece um negócio que poderia dar desconto pros alunos? Fale com a sua unidade: a gente entra em contato.</p></div>
+</div>
+</section>
+
+<section id="vagas" hidden>
+<div class="wrap">
+  <div class="head"><div class="lbl">Vagas</div><h1>Estudar e trabalhar: as oportunidades chegam até você</h1><p>Vagas presenciais e home office, concursos e conteúdos de carreira.</p></div>
+  <div class="join"><h2>Bridge Comunidade</h2><p>Comunidade gratuita no WhatsApp com vagas todos os dias (presenciais e home office, no Brasil inteiro), concursos, radar de notícias de negócios e conteúdos de liderança, carreira e finanças.</p>
+    <a class="btn y" href="https://chat.whatsapp.com/GFmuqjhW81PLM1vM5a167x?mode=gi_t" target="_blank" rel="noopener">Entrar na comunidade</a></div>
+  <div class="box"><h2>Dica pra quem procura o primeiro emprego</h2><p>Coloque no currículo o curso que você está fazendo, com “em andamento” e a previsão de conclusão. Muitas empresas buscam estagiários e jovens que já estão na graduação.</p></div>
+</div>
+</section>
+
+<section id="duvidas" hidden>
+<div class="wrap">
+  <div class="head"><div class="lbl">Dúvidas</div><h1>Perguntas de quem está chegando</h1><p>Não achou a sua? A sua unidade ajuda.</p></div>
+  <div class="wrap" id="faq" style="gap:10px;width:100%"></div>
+</div>
+</section>
+
+<footer><b>IERGS · Uniasselvi</b> — Apaixonados pela educação 💛</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const IDS=['inicio','card','passos','dicas','beneficios','vagas','duvidas'];
+function route(){const h=(location.hash||'#inicio').slice(1),id=IDS.includes(h)?h:'inicio';
+  IDS.forEach(s=>{$(s).hidden=s!==id});
+  document.querySelectorAll('.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  window.scrollTo(0,0);if(id==='card')draw()}
+addEventListener('hashchange',route);
+
+const now=new Date();
+$('dd').textContent=now.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+$('dw').innerHTML=now.toLocaleDateString('pt-BR',{weekday:'long'})+'<br>'+now.getFullYear();
+
+const PASSOS=[
+ ['Guarde o seu número de matrícula','Ele aparece no comprovante e você vai usar pra quase tudo.'],
+ ['Acesse o AVA','O Ambiente Virtual de Aprendizagem é onde ficam as disciplinas, os materiais e as avaliações. O acesso chega no seu e-mail.'],
+ ['Baixe o app do aluno','Com ele você acompanha notas, financeiro e avisos pelo celular.'],
+ ['Confira o calendário acadêmico','Anote o início das aulas e as datas das avaliações na agenda do celular.'],
+ ['Conheça a sua unidade','Saiba o horário de atendimento e quem procurar quando precisar.'],
+ ['Salve o WhatsApp da sua unidade','É o caminho mais rápido pra tirar dúvidas e receber avisos.'],
+ ['Monte o seu card e poste','Mostre pra geral que agora é oficial e marque @iergs.'],
+ ['Entre na Bridge Comunidade','Vagas e conteúdos de carreira todos os dias, de graça (aba Vagas).']
+];
+const DICAS=[
+ ['⏰','Tenha um horário fixo','Estudar no mesmo horário, mesmo que por 30 minutos, cria o hábito mais rápido do que maratonas no fim de semana.'],
+ ['🍅','Use a técnica Pomodoro','25 minutos de foco total e 5 de pausa. A cada quatro ciclos, uma pausa maior.'],
+ ['✍️','Estude de forma ativa','Resuma com as suas palavras e tente explicar o conteúdo pra alguém. Se conseguiu explicar, aprendeu.'],
+ ['📆','Não deixe acumular','Um pouco por dia rende mais do que tudo na véspera da prova.'],
+ ['🤝','Participe e pergunte','Encontros, tutoria e colegas de turma: tirar a dúvida cedo evita bola de neve.'],
+ ['😴','Cuide do básico','Sono, água e pausas longe da tela fazem diferença na memória e no foco.']
+];
+const FAQ=[
+ ['Onde vejo as minhas disciplinas?','No AVA (Ambiente Virtual de Aprendizagem). Lá ficam os materiais, as atividades e as avaliações de cada disciplina.'],
+ ['Esqueci a minha senha. E agora?','Use a opção de recuperar a senha na tela de acesso. Se não der certo, a secretaria da sua unidade ajuda.'],
+ ['Quando começam as aulas?','As datas estão no calendário acadêmico. Na dúvida, confirme com a sua unidade.'],
+ ['Como funciona a rematrícula?','A cada semestre você renova a matrícula dentro do prazo do calendário. Fique de olho nos avisos e, se precisar, a sua unidade ajuda.'],
+ ['Como posto o meu card?','Na aba Meu card: coloque a foto, o nome, o curso e a unidade, toque em “Gerar meu card”, baixe o JPEG e poste marcando @iergs com a #BoraPraFacul.'],
+ ['A minha foto fica salva em algum lugar?','Não. O card é montado no seu próprio celular, sem enviar a foto pra nenhum servidor.']
+];
+let feitos=[];try{feitos=JSON.parse(localStorage.getItem('calourohub_passos')||'[]')}catch(_){}
+$('checks').innerHTML=PASSOS.map((p,i)=>`<li><label><input type="checkbox" data-i="${i}" ${feitos.includes(i)?'checked':''}><div><b>${p[0]}</b><span>${p[1]}</span></div></label></li>`).join('');
+const prog=()=>{const n=document.querySelectorAll('#checks input:checked').length;$('progTxt').textContent=`${n} de ${PASSOS.length} feitos${n===PASSOS.length?' — parabéns! 🎉':''}`;$('progBar').style.width=(n/PASSOS.length*100)+'%'};
+$('checks').addEventListener('change',()=>{const a=[...document.querySelectorAll('#checks input:checked')].map(x=>+x.dataset.i);try{localStorage.setItem('calourohub_passos',JSON.stringify(a))}catch(_){}prog()});prog();
+$('tips').innerHTML=DICAS.map(d=>`<div class="tip"><div class="e">${d[0]}</div><h3>${d[1]}</h3><p>${d[2]}</p></div>`).join('');
+$('faq').innerHTML=FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+const cv=$('cv'),ctx=cv.getContext('2d'),form=$('f');
+/* Logos oficiais: cole um data URI de PNG transparente. Vazio = nome em texto. */
+const LOGO_CLARO='',LOGO_ESCURO='';
+const CURSOS=['Administração','Pedagogia','Enfermagem','Fisioterapia','Biomedicina','Psicologia','Educação Física','Ciências Contábeis','Gestão de Recursos Humanos','Marketing','Logística','Serviço Social','Nutrição','Análise e Desenvolvimento de Sistemas','Engenharia de Software','Gestão Comercial','Processos Gerenciais'];
+const UNIDS=['Porto Alegre Centro Histórico','Canoas','Novo Hamburgo','Porto Alegre Zona Norte','Cachoeirinha','Gravataí','São Leopoldo','Sapucaia do Sul','Esteio','Estância Velha','Charqueadas','São Jerônimo'];
+const FRASES=['A educação vai mudar a minha vida.','Investir em mim foi a melhor escolha.','Partiu realizar um sonho!','Um passo de cada vez, rumo ao diploma.','Novo semestre, mesma garra!'];
+$('cursos').innerHTML=CURSOS.map(c=>`<option value="${c}">`).join('');
+$('unids').innerHTML=UNIDS.map(c=>`<option value="${c}">`).join('');
+$('chips').innerHTML=FRASES.map((c,i)=>`<button type="button" data-i="${i}">${c}</button>`).join('');
+$('frase').value=FRASES[0];
+const TEMAS={
+  azul:{bg:'#1A2540',ink:'#FFFFFF',acc:'#F5C800',accInk:'#1A2540',bar:'#F5C800',dots:'rgba(245,200,0,.55)',logo:LOGO_CLARO},
+  amarelo:{bg:'#F5C800',ink:'#1A2540',acc:'#1A2540',accInk:'#FFFFFF',bar:'#1A2540',dots:'rgba(26,37,64,.35)',logo:LOGO_ESCURO},
+  branco:{bg:'#FFFFFF',ink:'#1A2540',acc:'#F5C800',accInk:'#1A2540',bar:'#F5C800',dots:'rgba(26,37,64,.25)',logo:LOGO_ESCURO}
+};
+const LAY={
+  story:{H:1920,lock:120,kick:300,head:[430,580],hs:150,circ:[250,330],pol:{cx:540,cy:1065,w:700,ph:620,pad:40,strip:150},name:86,cs:52,curso:1600,uf:38,unid:1685,ff:40,frase:1765,fl:2,foot:1875,fo:34},
+  feed:{H:1350,lock:96,kick:200,head:[318],hs:112,circ:[140,190],pol:{cx:540,cy:700,w:520,ph:450,pad:30,strip:110},name:66,cs:42,curso:1100,uf:32,unid:1172,ff:32,frase:1234,fl:1,foot:1306,fo:28}
+};
+let img=null,ox=0,oy=0,zoom=1,logoImg=null,raf=0,blobUrl='',blob=null;
+const val=n=>(form.querySelector(`[name=${n}]:checked`)||{}).value;
+const st=()=>({tipo:val('tipo'),tema:TEMAS[val('tema')],fmt:val('fmt'),nome:$('nome').value.trim(),curso:$('curso').value.trim(),unid:$('unid').value.trim(),frase:$('frase').value.trim()});
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function fit(t,max,size,min,w,fam){let s=size;do{ctx.font=`${w} ${s}px ${fam}`;if(ctx.measureText(t).width<=max)break;s-=2}while(s>min);return s}
+function wrap(t,max,lh,x,y,n){const w=t.split(' ');let l='',o=[];for(const p of w){const q=l?l+' '+p:p;if(ctx.measureText(q).width>max&&l){o.push(l);l=p}else l=q}o.push(l);o.slice(0,n).forEach((s,i)=>ctx.fillText(s,x,y+i*lh))}
+function draw(){
+  const s=st(),L=LAY[s.fmt],T=s.tema,W=1080,H=L.H;
+  if(cv.height!==H)cv.height=H;cv.classList.toggle('story',s.fmt==='story');
+  ctx.textAlign='left';ctx.fillStyle=T.bg;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=T.acc;ctx.beginPath();ctx.arc(W+40,L.circ[0],L.circ[1],0,7);ctx.fill();
+  ctx.fillStyle=T.dots;for(let i=0;i<7;i++)for(let j=0;j<5;j++){ctx.beginPath();ctx.arc(60+i*34,L.pol.cy+60+j*34,6,0,7);ctx.fill()}
+  if(logoImg){const h=s.fmt==='story'?84:66,w=logoImg.width*h/logoImg.height;ctx.drawImage(logoImg,80,L.lock-h+18,w,h)}
+  else{ctx.fillStyle=T.ink;ctx.font='900 58px Archivo';ctx.fillText('IERGS',80,L.lock);const w1=ctx.measureText('IERGS').width;ctx.fillStyle=T.bar;ctx.fillRect(80+w1+22,L.lock-48,5,56);ctx.fillStyle=T.ink;ctx.font='800 44px Archivo';ctx.fillText('UNIASSELVI',80+w1+50,L.lock-2)}
+  const rema=s.tipo==='rema',kick=rema?'Rematrícula feita!':'Agora é oficial:';
+  const lines=rema?['SIGO NA','FACUL!']:['SOU',s.tipo==='caloura'?'CALOURA':'CALOURO'];
+  ctx.fillStyle=T.ink;ctx.font=`700 ${s.fmt==='story'?50:40}px Archivo`;ctx.fillText(kick,80,L.kick);
+  const hl=s.fmt==='story'?lines:[lines.join(' ')];
+  hl.forEach((t,i)=>{const fs=fit(t,W-200,L.hs,60,'900','Archivo'),y=L.head[i];
+    if(i===hl.length-1){const tw=ctx.measureText(t).width;ctx.fillStyle=T.acc;rr(64,y-fs*.86,tw+40,fs*1.02,14);ctx.fill();ctx.fillStyle=T.accInk}else ctx.fillStyle=T.ink;
+    ctx.fillText(t,84,y)});
+  const P=L.pol,ph=P.ph,pw=P.w,phH=P.pad+ph+P.strip;
+  ctx.save();ctx.translate(P.cx,P.cy);ctx.rotate(-3*Math.PI/180);
+  ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=40;ctx.shadowOffsetY=18;ctx.fillStyle='#FFFFFF';rr(-pw/2,-phH/2,pw,phH,10);ctx.fill();ctx.shadowColor='transparent';
+  const px=-ph/2,py=-phH/2+P.pad;
+  ctx.save();ctx.beginPath();ctx.rect(px,py,ph,ph);ctx.clip();
+  if(img){const sc=Math.max(ph/img.width,ph/img.height)*zoom,dw=img.width*sc,dh=img.height*sc,mx=(dw-ph)/2,my=(dh-ph)/2;
+    ox=Math.max(-mx,Math.min(mx,ox));oy=Math.max(-my,Math.min(my,oy));ctx.drawImage(img,px+(ph-dw)/2+ox,py+(ph-dh)/2+oy,dw,dh)}
+  else{ctx.fillStyle='#DCE3F3';ctx.fillRect(px,py,ph,ph);ctx.fillStyle='#B4C0DE';ctx.beginPath();ctx.arc(0,py+ph*.42,ph*.17,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(0,py+ph*.97,ph*.33,ph*.3,0,Math.PI,0);ctx.fill();
+    ctx.fillStyle='#4a5670';ctx.textAlign='center';ctx.font=`700 ${Math.round(ph*.055)}px Archivo`;ctx.fillText('Sua foto aqui',0,py+ph*.13)}
+  ctx.restore();
+  ctx.fillStyle='rgba(245,200,0,.85)';ctx.save();ctx.translate(0,-phH/2);ctx.rotate(4*Math.PI/180);ctx.fillRect(-90,-26,180,52);ctx.restore();
+  ctx.fillStyle='#1B2240';ctx.textAlign='center';const nm=s.nome||'Seu nome';fit(nm,pw-60,L.name,40,'700','Caveat');ctx.fillText(nm,0,py+ph+P.strip*.68);
+  ctx.restore();
+  ctx.textAlign='center';
+  const cs=(s.curso||'Seu curso').toUpperCase(),fs=fit(cs,W-220,L.cs,26,'900','Archivo'),cw=ctx.measureText(cs).width;
+  ctx.fillStyle=T.acc;rr(540-cw/2-36,L.curso-fs*1.05,cw+72,fs*1.55,fs*.77);ctx.fill();ctx.fillStyle=T.accInk;ctx.fillText(cs,540,L.curso);
+  ctx.fillStyle=T.ink;ctx.font=`700 ${L.uf}px Archivo`;ctx.fillText(s.unid?`Unidade ${s.unid}`:'Sua unidade',540,L.unid);
+  if(s.frase){ctx.font=`500 ${L.ff}px Archivo`;ctx.globalAlpha=.92;wrap(`“${s.frase}”`,W-220,L.ff*1.25,540,L.frase,L.fl);ctx.globalAlpha=1}
+  ctx.font=`800 ${L.fo}px Archivo`;ctx.fillText('#BoraPraFacul  ·  @iergs',540,L.foot);ctx.textAlign='left';
+}
+const redraw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);$('out').classList.remove('on')};
+const cnt=()=>{$('cNome').textContent=`${$('nome').value.length}/22`;$('cFrase').textContent=`${$('frase').value.length}/60`};
+form.addEventListener('input',e=>{if(e.target.id==='zoom')zoom=+e.target.value;cnt();redraw()});
+form.addEventListener('change',e=>{if(e.target.name==='tema'&&(LOGO_CLARO||LOGO_ESCURO))loadLogo()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('frase').value=FRASES[+b.dataset.i];cnt();redraw()});
+$('file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const im=new Image();
+  im.onload=()=>{img=im;ox=oy=0;zoom=1;$('zoom').value=1;$('zoom').disabled=false;$('fname').textContent='Foto carregada ✓ Arraste no card pra ajustar.';$('hint').textContent='Arraste a foto no card para enquadrar o rosto.';redraw()};
+  im.onerror=()=>{$('fname').textContent='Não consegui abrir essa foto. Tente outra (JPG ou PNG).'};im.src=URL.createObjectURL(f)});
+let drag=null;
+cv.addEventListener('pointerdown',e=>{if(!img)return;drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const k=1080/cv.clientWidth;ox+=(e.clientX-drag.x)*k;oy+=(e.clientY-drag.y)*k;drag={x:e.clientX,y:e.clientY};redraw()});
+const end=()=>{drag=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+const fname=()=>`card-iergs-${(st().nome||'calouro').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}.jpg`;
+form.addEventListener('submit',e=>{e.preventDefault();draw();
+  cv.toBlob(b=>{if(!b)return;blob=b;if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(b);$('res').src=blobUrl;
+    try{$('share').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([b],fname(),{type:'image/jpeg'})]}))}catch(_){$('share').hidden=true}
+    $('out').classList.add('on');$('out').scrollIntoView({behavior:'smooth',block:'nearest'})},'image/jpeg',.92)});
+let dl=null;if(window.claude&&window.claude.use){window.claude.use('downloads').then(d=>{dl=d}).catch(()=>{})}
+$('baixar').addEventListener('click',async()=>{if(!blob)return;
+  if(dl){try{await dl.save({filename:fname(),data:blob});return}catch(_){}}
+  const a=document.createElement('a');a.href=blobUrl;a.download=fname();document.body.appendChild(a);a.click();a.remove()});
+$('share').addEventListener('click',async()=>{if(!blob)return;try{await navigator.share({files:[new File([blob],fname(),{type:'image/jpeg'})],text:'Agora é oficial! #BoraPraFacul @iergs'})}catch(_){}});
+function loadLogo(){const src=st().tema.logo;if(!src){logoImg=null;draw();return}const im=new Image();im.onload=()=>{logoImg=im;draw()};im.src=src}
+if(LOGO_CLARO||LOGO_ESCURO)loadLogo();
+cnt();route();
+Promise.all(['900 60px Archivo','800 40px Archivo','700 60px Archivo','500 40px Archivo','700 60px Caveat'].map(f=>document.fonts.load(f))).then(draw,draw);
+}
+</script>
+</body>
+</html>
