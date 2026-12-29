@@ -32,14 +32,15 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}[hidden]{display:
 #map button small{display:block;font-size:13px;letter-spacing:1px;color:#c98a00;height:15px}
 #map button.boss{background:#ffd9d4;box-shadow:0 3px 0 #d98c84}#map button.now{background:var(--gold);box-shadow:0 3px 0 #b57e08}#map button.now small{color:var(--ink)}
 #map button:disabled{background:#e7d2b8;color:#a5846a;box-shadow:none;cursor:default}
+#pk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}#pk label{flex:1 1 150px;line-height:1.2}#pk input{width:76px;min-height:46px;border-radius:14px;border:2px solid #c9a27c;font:800 19px "Baloo 2",sans-serif;text-align:center;background:#fff;color:var(--ink)}#pk button{min-height:46px;padding:0 18px;border-radius:14px;background:var(--gold);box-shadow:0 3px 0 #b57e08}#nu{text-align:center;color:#ffe9cf;font-size:14px;margin-top:12px}
 .how{margin:0;padding-left:20px}.how li{margin:5px 0}
 </style>
 <main id="home">
   <canvas id="cover" aria-hidden="true"></canvas>
   <div class="in">
     <h1>Dragão de Lã</h1><p class="sub">Desfaz o dragão antes que ele chegue no gatinho.</p>
-    <button id="start">Jogar</button>
-    <section class="panel"><h2>Fases</h2><p style="margin:-6px 0 10px">Não tem fim: passou da 60, sempre abre mais.</p><div id="map"></div></section>
+    <button id="start">Jogar</button><p id="nu"></p>
+    <section class="panel"><h2>Fases</h2><p style="margin:-6px 0 10px">Não tem fim: passou da 60, sempre abre mais.</p><form id="pk"><label for="pi">Já passei, quero voltar pra fase</label><input id="pi" type="number" inputmode="numeric" min="1" max="999"><button>Abrir</button></form><div id="map"></div></section>
     <section class="panel"><h2>Como joga</h2><ul class="how">
       <li>Toca num novelo. Se a seta dele tiver caminho livre, ele vai pra uma vaga.</li>
       <li>Na vaga ele vira carretel e puxa do dragão a lã da mesma cor.</li>
@@ -252,9 +253,17 @@ $('snd').onclick=()=>{mute=!mute;store.set('dl-mudo',mute);icon()};$('ff').oncli
 function over(h,bt){const o=$('ov');o.innerHTML='<div>'+h+bt.map((b,i)=>`<button class="${i?'':'p'}">${b[0]}</button>`).join('')+'</div>';o.hidden=false;o.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{o.hidden=true;S.on();bt[i][1]()})}
 function pause(){if(!run)return;run=false;over('<h2>Pausado</h2>',[['Continuar',go],['Recomeçar a fase',()=>play(G.l)],['Ver as fases',home]])}
 $('pz').onclick=pause;document.addEventListener('visibilitychange',()=>document.hidden&&pause());
-let sv=Object.assign({max:1,st:{}},store.get('dl-fases'));
+let sv=Object.assign({max:1,st:{}},store.get('dl-fases')),manda=()=>{};const guarda=()=>{store.set('dl-fases',sv);manda()};
+/* progresso guardado na conta (vale em qualquer aparelho); sem conta, fica só neste navegador */
+function nuvem(nome,pega,melhor,aplica,fim){let doc=null,busy=false,again=false,remoto=null,done=false;const ok=s=>{if(!done||s=='salvo'){done=true;fim(s)}};
+ const manda=async()=>{if(!doc)return;if(busy){again=true;return}const v=pega();if(remoto&&!melhor(v,remoto))return;busy=true;try{await doc.set(JSON.parse(JSON.stringify(v)));remoto=v}catch(e){console.warn('nuvem',e)}busy=false;if(again){again=false;manda()}};
+ (async()=>{if(!window.claude||!claude.use)return ok('local');setTimeout(()=>ok('local'),9000);try{const[db,us]=await Promise.all([claude.use('db'),claude.use('user')]),id=db&&us&&await us.id();if(!id)return ok('local');const d=db.doc('data/users/'+id+'/'+nome);
+  d.onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache)return;doc=d;const v=s.exists?JSON.parse(JSON.stringify(s.data())):null;remoto=v;if(v&&melhor(v,pega()))aplica(v);manda();ok('salvo')},()=>ok('local'))}catch{ok('local')}})();
+ return manda}
+$('pk').onsubmit=e=>{e.preventDefault();const l=cl(Math.round(+$('pi').value)||0,0,999);if(!l)return;sv.max=Math.max(sv.max,l);guarda();$('pi').blur();S.on();play(l)};
+
 function finish(){run=false;const l=G.l;if(!G.win)return over(`<h2>O dragão pegou o gatinho</h2><p style="margin-top:8px">Faltou desfazer ${Math.max(1,Math.round(G.un.length/G.tot*100))}% da lã.</p>`,[['Tentar de novo',()=>play(l)],['Ver as fases',home]]);
- sv.st[l]=Math.max(sv.st[l]||0,G.heart);sv.max=Math.max(sv.max,l+1);store.set('dl-fases',sv);const s='★'.repeat(G.heart)+'<i>'+'★'.repeat(3-G.heart)+'</i>';
+ sv.st[l]=Math.max(sv.st[l]||0,G.heart);sv.max=Math.max(sv.max,l+1);guarda();const s='★'.repeat(G.heart)+'<i>'+'★'.repeat(3-G.heart)+'</i>';
  over(`<h2>${l==NL?'60 fases! Agora é sem fim':'Gatinho salvo!'}</h2><div class="st">${s}</div><p>Fase ${l} em ${Math.floor(G.t/60)}:${String(Math.floor(G.t%60)).padStart(2,'0')}</p>`,[['Próxima fase',()=>play(l+1)],['Jogar de novo',()=>play(l)],['Ver as fases',home]])}
 const NEWS={1:'Toca no novelo com a seta livre, da cor que o dragão tem',5:'Novidade: novelo surpresa, com interrogação',8:'Novidade: novelo no gelo. O número diz quantos tirar antes',4:'Carretel só alcança a parte colorida. A desbotada está longe ainda',32:'Agora são só 4 vagas'};
 function play(l){newGame(l);$('home').hidden=true;$('game').hidden=false;$('ov').hidden=true;$('tip').hidden=true;scrollTo(0,0);size();$('lvn').textContent='Fase '+l+(G.p.boss?' (difícil)':'');const s=NEWS[l]||(G.p.boss?'Fase difícil: dragão maior e mais rápido':'');if(s)tip(s,4500);go()}
@@ -269,7 +278,9 @@ function cover(n){const r=cc.getBoundingClientRect();if(!r.width)return;const d=
  [[0,.12,.9],[4,.3,.93],[2,.43,.88]].forEach(([c,x,y],i)=>{const X=m+Math.min(w,h*1.8)*x,Y=h*y,q=h*.075;cg.fillStyle='rgba(40,15,0,.3)';cg.beginPath();cg.ellipse(X,Y+q*.9,q,q*.3,0,0,7);cg.fill();const g=cg.createRadialGradient(X-q*.3,Y-q*.4,q*.1,X,Y,q);g.addColorStop(0,LT[c]);g.addColorStop(.6,COL[c]);g.addColorStop(1,DK[c]);cg.fillStyle=g;cg.beginPath();cg.arc(X,Y,q,0,7);cg.fill();cg.save();cg.clip();cg.strokeStyle='rgba(40,0,20,.3)';cg.lineWidth=1.5;for(let j=-4;j<5;j++){cg.beginPath();cg.ellipse(X+j*q*.22,Y,q*.5,q*1.2,.6+(j%2)*1.2,0,7);cg.stroke()}cg.restore()})}
 function coverGo(){if(cOn)return;if(calm)return cover(0);cOn=true;const f=n=>{if($('home').hidden){cOn=false;return}if(scrollY<360)cover(n);requestAnimationFrame(f)};requestAnimationFrame(f)}
 addEventListener('resize',()=>{if(!$('game').hidden){size();if(!run)draw(performance.now())}else if(calm)cover(0)});
-home();document.fonts&&document.fonts.load('800 20px "Baloo 2"').then(()=>spr={}).catch(()=>{});
+home();{const ss=o=>Object.values(o.st||{}).reduce((a,b)=>a+b,0);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch{}
+manda=nuvem('dragao',()=>sv,(a,b)=>a.max!=b.max?a.max>b.max:ss(a)>ss(b),v=>{const st={...sv.st};for(const k in v.st||{})st[k]=Math.max(st[k]||0,v.st[k]);sv={max:Math.max(sv.max,v.max),st};store.set('dl-fases',sv);if(!$('home').hidden)home()},s=>$('nu').textContent=s=='salvo'?'Progresso guardado na tua conta':'Progresso guardado só neste aparelho')}
+document.fonts&&document.fonts.load('800 20px "Baloo 2"').then(()=>spr={}).catch(()=>{});
 window.__t={get G(){return G},gen,newGame,step,tap,free,need,slot,play,stop(){run=false},iceLeft,AID,cellsOf,blocker,geo:()=>[gx,gy,cell]};
 }
 </script>
